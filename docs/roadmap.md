@@ -11,8 +11,8 @@ Branch convention: `phase/<nn>-<slug>` (see [GitHub Flow](github-flow.md)).
 
 | Stage | Status |
 |-------|--------|
-| Foundation (Phase 0) | **Completed** — layout, docs, scaffolds, CI, governance |
-| Phase 1 — Data Platform | Not started |
+| Foundation (Phase 0) | **Completed** |
+| Phase 1 — Data Platform | **In progress** (`phase/01-data-platform`) |
 | Phase 2 — Looker Analytics | Not started |
 | Phase 3 — Backend API | Not started |
 | Phase 4 — Frontend Operational Portal | Not started |
@@ -25,12 +25,12 @@ Branch convention: `phase/<nn>-<slug>` (see [GitHub Flow](github-flow.md)).
 
 Branch: `phase/01-data-platform`
 
-- [ ] Domain specification and data dictionary
-- [ ] Synthetic data generator (vehicles, sales, customers, products, reviews, weather)
-- [ ] BigQuery DDL for `routesense_raw`, `routesense_trusted`, `routesense_analytics`
-- [ ] Transformations raw → trusted → analytics
-- [ ] Data quality tests
-- [ ] Table documentation
+- [x] Domain specification and data dictionary
+- [x] Synthetic data generator (vehicles, sales, customers, products, reviews, weather, locations, regions, events)
+- [x] BigQuery DDL for `routesense_raw`, `routesense_trusted`, `routesense_analytics`
+- [x] Transformations raw → trusted → analytics
+- [x] Data quality tests
+- [x] Table documentation
 
 ---
 

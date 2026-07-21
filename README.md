@@ -12,17 +12,18 @@ RouteSense is an open-source analytics platform that demonstrates a modern Googl
 
 ## Current status
 
-**Foundation / Phase 0 — completed.**
+**Foundation / Phase 0 — completed.**  
+**Phase 1 — Data Platform — implemented on branch `phase/01-data-platform`** (generator, BigQuery SQL, tests; awaiting merge to `main`).
 
-This repository ships project layout, architecture docs, governance conventions, empty FastAPI/Next.js skeletons, BigQuery/LookML/Terraform stubs, and basic CI. **No business features are implemented yet.** Planned capabilities below remain *planned* until their phase lands.
+Offline synthetic generation and warehouse SQL are available. Looker, API, UI, AI, and cloud deploy remain planned for later phases.
 
 | Capability | Status |
 |------------|--------|
-| Real-time vehicle tracking (simulated) | Planned (Phase 1+) |
-| Sales & product analytics | Planned (Phase 1–2) |
-| Regional performance | Planned (Phase 1–2) |
-| Revenue forecasting | Planned (Phase 5) |
+| Synthetic ops data (fleet, sales, weather, reviews) | **Available** (local generator) |
+| BigQuery raw / trusted / analytics SQL | **Available** (apply with your GCP project) |
+| Real-time vehicle tracking UI | Planned (Phase 4) |
 | Looker dashboards | Planned (Phase 2) |
+| Revenue forecasting | Planned (Phase 5) |
 | Gemini / Vertex AI assistants | Planned (Phase 5) |
 
 ---
@@ -106,6 +107,19 @@ cd route-sense
 cp .env.example .env
 ```
 
+### 1b. Generate sample data (Phase 1)
+
+```bash
+cd data-generator
+python -m pip install -e ".[dev]"
+cd ..
+python -m routesense_generator sample --output data-generator/output/sample
+python -m routesense_generator validate --output data-generator/output/sample
+```
+
+Domain docs: [docs/domain/domain-model.md](docs/domain/domain-model.md).  
+BigQuery SQL: [bigquery/docs/tables/README.md](bigquery/docs/tables/README.md).
+
 ### 2. Start local stack (when services are implemented)
 
 ```bash
@@ -152,7 +166,7 @@ terraform plan
 | Phase | Focus | Status |
 |-------|--------|--------|
 | **0 — Foundation** | Layout, docs, scaffolds, IaC stubs, CI, governance | **Completed** |
-| **1 — Data Platform** | Generator, BigQuery DDL, raw → trusted → analytics | Not started |
+| **1 — Data Platform** | Generator, BigQuery DDL, raw → trusted → analytics | **In progress** (branch) |
 | **2 — Looker Analytics** | LookML, explores, governed metrics, dashboards | Not started |
 | **3 — Backend API** | FastAPI contracts, BigQuery access, tests | Not started |
 | **4 — Frontend Operational Portal** | Next.js ops UI, map, API integration | Not started |
