@@ -179,7 +179,7 @@ Planned after the foundation (not delivered yet):
 
 ## Contributing
 
-This is an early-stage portfolio project. Do not commit directly to `main`. Prefer small pull requests from `phase/*`, `feature/*`, or `chore/*` branches. Detailed GitHub Flow and Conventional Commits guidance will live in `CONTRIBUTING.md` and `docs/github-flow.md` (added on this governance branch).
+See [CONTRIBUTING.md](CONTRIBUTING.md) and [docs/github-flow.md](docs/github-flow.md) for branch strategy, Conventional Commits, Pull Requests, and phase completion criteria.
 
 ---
 
