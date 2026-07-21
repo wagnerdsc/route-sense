@@ -1,12 +1,13 @@
-# RouteSense generator image (scaffold).
+# RouteSense generator image (offline synthetic data).
 
 FROM python:3.12-slim
 
 WORKDIR /app
 
-COPY requirements.txt .
-RUN pip install --no-cache-dir -r requirements.txt
+COPY requirements.txt pyproject.toml README.md ./
+COPY src ./src
+RUN pip install --no-cache-dir .
 
-COPY . .
-
-CMD ["python", "main.py"]
+WORKDIR /work
+ENTRYPOINT ["python", "-m", "routesense_generator"]
+CMD ["--help"]
