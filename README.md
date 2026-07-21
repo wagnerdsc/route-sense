@@ -5,23 +5,25 @@
 RouteSense is an open-source analytics platform that demonstrates a modern Google Cloud data architecture: synthetic event generation, BigQuery warehousing, Looker dashboards, a FastAPI service layer, and a Next.js control plane — with a clear path to Vertex AI (Gemini) for forecasting and conversational analytics.
 
 > **Portfolio project.** Inspired by the idea of operational analytics platforms (not a clone of any specific product). Built to showcase Data Engineering, Analytics Engineering, and cloud-native application design.
+>
+> **Repository:** [`wagnerdsc/route-sense`](https://github.com/wagnerdsc/route-sense) — product name is **RouteSense**; GitHub repository slug is **route-sense**.
 
 ---
 
-## Description
+## Current status
 
-RouteSense simulates a fleet of mobile coffee vehicles and turns their operational data into actionable insights:
+**Foundation / Phase 0 — completed.**
+
+This repository ships project layout, architecture docs, governance conventions, empty FastAPI/Next.js skeletons, BigQuery/LookML/Terraform stubs, and basic CI. **No business features are implemented yet.** Planned capabilities below remain *planned* until their phase lands.
 
 | Capability | Status |
 |------------|--------|
-| Real-time vehicle tracking (simulated) | Planned |
-| Sales & product analytics | Planned |
-| Regional performance | Planned |
-| Revenue forecasting | Planned |
-| Looker dashboards | Planned |
-| Gemini / Vertex AI assistants | Future |
-
-This repository currently ships the **foundation only**: folder layout, architecture docs, data model stubs, empty FastAPI/Next.js skeletons, Terraform modules, and CI — no business logic yet.
+| Real-time vehicle tracking (simulated) | Planned (Phase 1+) |
+| Sales & product analytics | Planned (Phase 1–2) |
+| Regional performance | Planned (Phase 1–2) |
+| Revenue forecasting | Planned (Phase 5) |
+| Looker dashboards | Planned (Phase 2) |
+| Gemini / Vertex AI assistants | Planned (Phase 5) |
 
 ---
 
@@ -38,15 +40,15 @@ Python Generator  →  BigQuery  →  Looker
 | Layer | Role |
 |-------|------|
 | **Data Generator** | Synthetic vehicles, sales, customers, products, reviews, weather |
-| **BigQuery** | Raw → curated → mart datasets and analytical views |
+| **BigQuery** | `routesense_raw` → `routesense_trusted` → `routesense_analytics` |
 | **Looker** | Semantic model (LookML) and executive dashboards |
 | **FastAPI** | API gateway over BigQuery (and later Vertex AI) |
 | **Next.js** | Operator-facing web experience |
 | **Vertex AI** | Forecasting and Gemini-powered insights (roadmap) |
 
-Future streaming path: **Pub/Sub → Dataflow → BigQuery**.
+Future streaming path (post-MVP): **Pub/Sub → Dataflow → BigQuery**.
 
-See [architecture/architecture.md](architecture/architecture.md) for the full design.
+See [architecture/architecture.md](architecture/architecture.md) and [ADR 0001](architecture/decisions/0001-medallion-layer-naming.md).
 
 ---
 
@@ -67,18 +69,18 @@ See [architecture/architecture.md](architecture/architecture.md) for the full de
 ## Project structure
 
 ```
-routesense/
-├── architecture/      # System design & diagrams
-├── docs/              # Vision, roadmap, standards
-├── frontend/          # Next.js application (skeleton)
-├── backend/           # FastAPI service (skeleton)
-├── data-generator/    # Synthetic data producers (scaffold)
-├── bigquery/          # DDL, views, procedures, dataset docs
-├── lookml/            # Looker models, views, dashboards
-├── terraform/         # GCP infrastructure modules
-├── .github/           # CI workflows
-├── tests/             # Cross-cutting test layout
-└── scripts/           # Dev & ops helper scripts
+route-sense/                 # GitHub repository root
+├── architecture/            # System design, ADRs
+├── docs/                    # Vision, roadmap, standards, GitHub Flow
+├── frontend/                # Next.js application (skeleton)
+├── backend/                 # FastAPI service (skeleton)
+├── data-generator/          # Synthetic data producers (scaffold)
+├── bigquery/                # DDL, views, procedures, dataset docs
+├── lookml/                  # Looker models, views, dashboards
+├── terraform/               # GCP infrastructure modules
+├── .github/                 # CI workflows and templates
+├── tests/                   # Cross-cutting test layout
+└── scripts/                 # Dev & ops helper scripts
 ```
 
 Each directory includes a short README describing its purpose.
@@ -99,8 +101,8 @@ Each directory includes a short README describing its purpose.
 ### 1. Clone and configure
 
 ```bash
-git clone https://github.com/<your-org>/routesense.git
-cd routesense
+git clone https://github.com/wagnerdsc/route-sense.git
+cd route-sense
 cp .env.example .env
 ```
 
@@ -147,20 +149,23 @@ terraform plan
 
 ## Roadmap
 
-| Phase | Focus |
-|-------|--------|
-| **0 — Foundation** | Repo layout, docs, empty services, IaC stubs, CI *(current)* |
-| **1 — Data** | Generator + BigQuery DDL/views + seed loads |
-| **2 — BI** | LookML semantic layer + first Looker dashboards |
-| **3 — API & UI** | FastAPI read APIs + Next.js operator console |
-| **4 — Streaming** | Pub/Sub + Dataflow near-real-time pipeline |
-| **5 — AI** | Vertex AI forecasting + Gemini insights |
+| Phase | Focus | Status |
+|-------|--------|--------|
+| **0 — Foundation** | Layout, docs, scaffolds, IaC stubs, CI, governance | **Completed** |
+| **1 — Data Platform** | Generator, BigQuery DDL, raw → trusted → analytics | Not started |
+| **2 — Looker Analytics** | LookML, explores, governed metrics, dashboards | Not started |
+| **3 — Backend API** | FastAPI contracts, BigQuery access, tests | Not started |
+| **4 — Frontend Operational Portal** | Next.js ops UI, map, API integration | Not started |
+| **5 — AI and Forecasting** | BQML, Vertex AI, Gemini insights | Not started |
+| **6 — Cloud Deployment** | Terraform, Cloud Run, CI/CD, monitoring | Not started |
 
 Details: [docs/roadmap.md](docs/roadmap.md).
 
 ---
 
 ## Future features
+
+Planned after the foundation (not delivered yet):
 
 - Live vehicle map and route heatmaps
 - Product mix and inventory signals
@@ -174,7 +179,7 @@ Details: [docs/roadmap.md](docs/roadmap.md).
 
 ## Contributing
 
-This is an early-stage portfolio / learning project. Issues and PRs that improve clarity, structure, or documentation are welcome once contribution guidelines are published.
+This is an early-stage portfolio project. Do not commit directly to `main`. Prefer small pull requests from `phase/*`, `feature/*`, or `chore/*` branches. Detailed GitHub Flow and Conventional Commits guidance will live in `CONTRIBUTING.md` and `docs/github-flow.md` (added on this governance branch).
 
 ---
 
