@@ -1,10 +1,11 @@
-# DDL placeholders
+# DDL
 #
-# Purpose: Versioned BigQuery CREATE TABLE statements for raw / trusted / analytics.
-# Add one file per table (e.g. raw_sales_orders.sql) in Phase 1.
+# Purpose: Versioned BigQuery CREATE statements for raw / trusted / analytics.
 #
 
-# Example naming:
-#   raw_vehicle_positions.sql
-#   trusted_vehicles.sql
-#   analytics_daily_sales_by_vehicle.sql
+| Path | Layer |
+|------|-------|
+| [00_datasets.sql](00_datasets.sql) | Dataset creation |
+| [raw/](raw/) | Landing tables |
+| [trusted/](trusted/) | Conformed tables / build SQL |
+| [analytics/](analytics/) | Consumption models |
