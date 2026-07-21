@@ -4,13 +4,20 @@
 
 # Environment & secrets
 .env
-.env.local
-.env.*.local
+.env.*
+!.env.example
 *.pem
 *.key
+*.p12
+*.pfx
+id_rsa
+id_rsa.*
 credentials.json
+*-credentials.json
 service-account*.json
 gcp-key*.json
+secrets/
+**/secrets/
 
 # Python
 __pycache__/
@@ -47,6 +54,7 @@ yarn-error.log*
 *.tfstate
 *.tfstate.*
 *.tfvars
+*.tfvars.json
 !*.tfvars.example
 crash.log
 crash.*.log
@@ -57,8 +65,13 @@ override.tf.json
 .terraformrc
 terraform.rc
 
-# Docker
+# Logs & temp
 *.log
+logs/
+tmp/
+temp/
+*.bak
+*.tmp
 
 # IDE / OS
 .idea/
@@ -69,16 +82,14 @@ terraform.rc
 Thumbs.db
 *.iml
 
-# Generated data (local runs)
-data-generator/output/
+# Generated data (local runs) — keep folder structure tracked
+data-generator/output/*
+!data-generator/output/.gitkeep
+!data-generator/output/README.md
 *.parquet
 *.avro
+*.csv
 
 # Coverage / reports
 coverage/
 .nyc_output/
-
-# Misc
-tmp/
-temp/
-*.bak
