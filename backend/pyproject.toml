@@ -1,0 +1,10 @@
+[project]
+name = "routesense-backend"
+version = "0.0.0"
+description = "RouteSense FastAPI service (foundation scaffold)"
+requires-python = ">=3.12"
+readme = "README.md"
+
+[tool.pytest.ini_options]
+testpaths = ["../tests/backend"]
+pythonpath = ["."]

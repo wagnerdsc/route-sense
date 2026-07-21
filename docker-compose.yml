@@ -1,0 +1,55 @@
+# ---------------------------------------------------------------------------
+# RouteSense — Local development compose stack
+# Services are scaffolds; images build once Dockerfiles are filled in.
+# ---------------------------------------------------------------------------
+
+services:
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: routesense-backend
+    env_file:
+      - .env
+    ports:
+      - "${API_PORT:-8000}:8000"
+    volumes:
+      - ./backend:/app
+    # command will be set when the FastAPI app is implemented
+    profiles:
+      - full
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: routesense-frontend
+    env_file:
+      - .env
+    ports:
+      - "3000:3000"
+    volumes:
+      - ./frontend:/app
+      - /app/node_modules
+    depends_on:
+      - backend
+    profiles:
+      - full
+
+  # Optional local helper: run data generator against local/emulator targets later
+  data-generator:
+    build:
+      context: ./data-generator
+      dockerfile: Dockerfile
+    container_name: routesense-generator
+    env_file:
+      - .env
+    volumes:
+      - ./data-generator:/app
+      - ./data-generator/output:/app/output
+    profiles:
+      - generator
+
+networks:
+  default:
+    name: routesense-net

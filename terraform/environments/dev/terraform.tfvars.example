@@ -1,0 +1,4 @@
+# Copy to terraform.tfvars (gitignored) and fill in values.
+project_id        = "routesense-dev"
+region            = "us-central1"
+dataset_location  = "US"
