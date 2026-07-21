@@ -56,7 +56,7 @@ backend/app/
 
 ## LookML
 
-- Views map to **mart** entities, not raw landing tables.
+- Views map to **analytics** entities, not raw landing tables.
 - Centralize measure definitions; avoid duplicate “revenue” calcs.
 - Dashboard titles and tiles use business language, not table names.
 

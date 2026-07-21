@@ -2,7 +2,7 @@
 
 #
 # Purpose: Semantic layer and dashboard definitions for RouteSense analytics.
-# Connects to BigQuery mart datasets. No live Looker project wiring in Phase 0.
+# Connects to BigQuery analytics datasets. No live Looker project wiring in Phase 0.
 #
 
 ## Layout
@@ -32,5 +32,5 @@
 
 ## Convention
 
-Prefer **mart** tables as the source for views. Keep measure names aligned with
+Prefer **analytics** tables as the source for views. Keep measure names aligned with
 FastAPI metric names once APIs exist.

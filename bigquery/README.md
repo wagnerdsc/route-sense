@@ -9,5 +9,5 @@
 |------|---------|
 | [datasets.md](datasets.md) | Logical data model & dataset layout |
 | [ddl/](ddl/) | Table / schema definitions (placeholders) |
-| [views/](views/) | Curated & mart view SQL stubs |
+| [views/](views/) | Trusted & analytics view SQL stubs |
 | [procedures/](procedures/) | Stored procedure stubs (refresh, QC) |

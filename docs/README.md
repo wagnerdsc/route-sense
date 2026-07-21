@@ -11,3 +11,4 @@
 | [roadmap.md](roadmap.md) | Phased delivery plan |
 | [tech-stack.md](tech-stack.md) | Tools and rationale |
 | [coding-standards.md](coding-standards.md) | Conventions for Python, TS, SQL, Terraform |
+| [github-flow.md](github-flow.md) | Branching, PRs, and merge rules |

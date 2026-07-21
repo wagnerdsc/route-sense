@@ -1,23 +1,24 @@
-# RouteSense — Basic CI
+# RouteSense — Foundation CI
 #
-# Validates repository structure and runs lightweight checks for the
-# Python and Node scaffolds. Expand as real tests and lint configs land.
+# Lightweight checks for the repository scaffold.
+# Does not require GCP credentials.
+# Does not run linters/tests that are not configured yet (ruff, mypy, pytest, ESLint).
 
 name: CI
 
 on:
   push:
-    branches: [main, master]
+    branches: [main]
   pull_request:
-    branches: [main, master]
+    branches: [main]
 
 concurrency:
   group: ci-${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
-  backend:
-    name: Backend scaffold
+  validate-backend-scaffold:
+    name: Validate backend scaffold
     runs-on: ubuntu-latest
     defaults:
       run:
@@ -34,11 +35,11 @@ jobs:
       - name: Install dependencies
         run: pip install -r requirements.txt
 
-      - name: Import application
+      - name: Import FastAPI application
         run: python -c "from app.main import app; print(app.title)"
 
-  frontend:
-    name: Frontend scaffold
+  validate-frontend-scaffold:
+    name: Validate frontend scaffold
     runs-on: ubuntu-latest
     defaults:
       run:
@@ -60,8 +61,8 @@ jobs:
       - name: Typecheck
         run: npx tsc --noEmit
 
-  structure:
-    name: Foundation layout
+  validate-foundation-layout:
+    name: Validate foundation layout
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
@@ -72,18 +73,25 @@ jobs:
           required=(
             README.md
             LICENSE
+            CONTRIBUTING.md
             architecture/architecture.md
+            architecture/decisions/0001-medallion-layer-naming.md
             docs/vision.md
             docs/roadmap.md
             docs/tech-stack.md
             docs/coding-standards.md
+            docs/github-flow.md
             backend/app/main.py
             frontend/src/app/page.tsx
             data-generator/main.py
+            data-generator/output/.gitkeep
+            data-generator/output/README.md
             bigquery/datasets.md
             lookml/README.md
             terraform/README.md
             docker-compose.yml
+            .github/pull_request_template.md
+            .env.example
           )
           for path in "${required[@]}"; do
             if [[ ! -e "$path" ]]; then

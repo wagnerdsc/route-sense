@@ -1,72 +1,105 @@
 # Roadmap
 
-RouteSense is delivered in deliberate phases. **Phase 0 (Foundation)** is the
-current scope of this repository.
+RouteSense is delivered in six implementation phases after the foundation.
+**Foundation / Phase 0 is complete** on `main`. Functional delivery starts at Phase 1.
+
+Branch convention: `phase/<nn>-<slug>` (see [GitHub Flow](github-flow.md)).
 
 ---
 
-## Phase 0 — Foundation *(current)*
+## Current status
 
-- [x] Repository layout and licensing
-- [x] Architecture & product docs
-- [x] BigQuery dataset documentation & DDL placeholders
-- [x] LookML directory scaffold
-- [x] FastAPI skeleton (no business endpoints)
-- [x] Next.js skeleton (no screens)
-- [x] Data-generator domain folders
-- [x] Terraform module stubs (BQ, Cloud Run, AR, GCS, IAM)
-- [x] Basic GitHub Actions CI
-
----
-
-## Phase 1 — Data platform
-
-- [ ] Implement Python generators (vehicles, sales, customers, products, reviews, weather)
-- [ ] BigQuery DDL for raw / curated / mart
-- [ ] Load scripts (batch) into `routesense_raw`
-- [ ] Curated views / scheduled queries
-- [ ] Mart tables for sales, fleet, region
+| Stage | Status |
+|-------|--------|
+| Foundation (Phase 0) | **Completed** — layout, docs, scaffolds, CI, governance |
+| Phase 1 — Data Platform | Not started |
+| Phase 2 — Looker Analytics | Not started |
+| Phase 3 — Backend API | Not started |
+| Phase 4 — Frontend Operational Portal | Not started |
+| Phase 5 — AI and Forecasting | Not started |
+| Phase 6 — Cloud Deployment | Not started |
 
 ---
 
-## Phase 2 — Looker & metrics
+## Phase 1 — Data Platform
 
-- [ ] LookML models and explores
-- [ ] Core dashboards: fleet overview, sales, products, regions
-- [ ] Documented metric definitions (single source of truth)
+Branch: `phase/01-data-platform`
 
----
-
-## Phase 3 — Application layer
-
-- [ ] FastAPI read APIs backed by BigQuery
-- [ ] Next.js operator console (map + KPI shells)
-- [ ] Auth stub / demo mode
-- [ ] Docker Compose full local path
+- [ ] Domain specification and data dictionary
+- [ ] Synthetic data generator (vehicles, sales, customers, products, reviews, weather)
+- [ ] BigQuery DDL for `routesense_raw`, `routesense_trusted`, `routesense_analytics`
+- [ ] Transformations raw → trusted → analytics
+- [ ] Data quality tests
+- [ ] Table documentation
 
 ---
 
-## Phase 4 — Streaming
+## Phase 2 — Looker Analytics
 
-- [ ] Pub/Sub topics per domain
-- [ ] Dataflow (or managed alternative) enrichment jobs
-- [ ] Near-real-time vehicle positions in BigQuery
-- [ ] Freshness SLOs and monitoring
+Branch: `phase/02-looker-analytics`
 
----
-
-## Phase 5 — AI & forecasting
-
-- [ ] Vertex AI forecasting for revenue
-- [ ] Gemini insights / NL Q&A over mart metrics
-- [ ] Optional review sentiment enrichment
-- [ ] UI panel for AI summaries
+- [ ] LookML views
+- [ ] Models and explores
+- [ ] Governed metrics
+- [ ] Core dashboards (fleet, sales, products, regions)
+- [ ] Analytical documentation
 
 ---
 
-## Stretch
+## Phase 3 — Backend API
 
-- Embedded Looker in Next.js
-- Anomaly alerts (sales drop, prolonged idle)
-- Multi-region Terraform examples
-- Public demo environment with sample credentials rotation
+Branch: `phase/03-backend-api`
+
+- [ ] FastAPI operational endpoints
+- [ ] Request/response contracts
+- [ ] BigQuery access layer
+- [ ] Error handling and observability
+- [ ] API tests
+
+---
+
+## Phase 4 — Frontend Operational Portal
+
+Branch: `phase/04-frontend-operations`
+
+- [ ] Next.js operational dashboard
+- [ ] Fleet map and vehicle views
+- [ ] Products and sales visualizations
+- [ ] Integration with the Backend API
+
+---
+
+## Phase 5 — AI and Forecasting
+
+Branch: `phase/05-ai-intelligence`
+
+- [ ] BigQuery ML demand forecasting
+- [ ] Review sentiment analysis
+- [ ] Vertex AI / Gemini insights
+- [ ] Operational recommendations
+
+---
+
+## Phase 6 — Cloud Deployment
+
+Branch: `phase/06-cloud-deployment`
+
+- [ ] Terraform for BigQuery, Cloud Run, Artifact Registry, IAM, Secret Manager
+- [ ] CI/CD deployment pipelines
+- [ ] Monitoring and runbooks
+- [ ] Deployment documentation
+
+---
+
+## Out of scope for the MVP
+
+These items may appear later as stretch goals; they are **not** required to complete Phases 1–6:
+
+- Multi-tenant SaaS / production billing
+- Real customer PII or payment processing
+- Full streaming path (Pub/Sub + Dataflow) as a hard MVP gate
+- Embedded Looker in the Next.js UI
+- Multi-region active-active deployment
+- Cloning any specific commercial analytics product
+
+Streaming (Pub/Sub / Dataflow) remains a documented **future architecture** option after the batch MVP path is solid.
