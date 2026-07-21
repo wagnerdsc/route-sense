@@ -88,7 +88,6 @@ data-generator/output/*
 !data-generator/output/README.md
 *.parquet
 *.avro
-*.csv
 
 # Coverage / reports
 coverage/
