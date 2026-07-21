@@ -16,7 +16,7 @@ control plane, and prepares a path to Vertex AI for forecasting and Gemini-assis
 ## Principles
 
 1. **Cloud-native & portable** — Prefer managed GCP services with clear IaC.
-2. **Medallion data design** — Raw → curated → mart; never mix concerns.
+2. **Medallion data design** — Raw → trusted → analytics; never mix concerns.
 3. **Thin product APIs** — The UI and partners consume FastAPI; BI uses Looker.
 4. **Demo-first honesty** — Synthetic data is first-class; label it clearly.
 5. **Foundation before features** — Structure and contracts before business rules.

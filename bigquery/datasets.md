@@ -5,10 +5,12 @@
 | Dataset | Layer | Description |
 |---------|-------|-------------|
 | `routesense_raw` | Raw | Append-only landing for generator / stream events |
-| `routesense_curated` | Curated | Cleaned entities & conformed dimensions |
-| `routesense_mart` | Mart | Business aggregates for Looker & FastAPI |
+| `routesense_trusted` | Trusted | Cleaned entities & conformed dimensions |
+| `routesense_analytics` | Analytics | Business aggregates for Looker & FastAPI |
 
 Location default: `US` (override via Terraform / `.env`).
+
+Layer naming is fixed by [ADR 0001](../architecture/decisions/0001-medallion-layer-naming.md).
 
 ---
 
@@ -44,10 +46,10 @@ regions ──┬── vehicles ──── vehicle_positions (events)
 ## Layering rules
 
 1. **Raw** — Keep payloads close to source; add `ingested_at`, `source_system`.
-2. **Curated** — Enforce types, IDs, slowly changing dims where needed.
-3. **Mart** — Degenerate facts / rollups: daily sales by vehicle, region KPIs, product mix.
+2. **Trusted** — Enforce types, IDs, slowly changing dims where needed.
+3. **Analytics** — Degenerate facts / rollups: daily sales by vehicle, region KPIs, product mix.
 
-Looker and FastAPI should prefer **mart** (and selective curated dims), not raw.
+Looker and FastAPI should prefer **analytics** (and selective trusted dims), not raw.
 
 ---
 

@@ -34,9 +34,9 @@
 
 ### SQL / LookML
 
-- Explicit dataset prefixes (`raw_`, `curated_`, `mart_` or dataset names)
+- Explicit dataset prefixes (`raw_`, `trusted_`, `analytics_` or dataset names)
 - Views documented in `bigquery/datasets.md`
-- LookML views mirror mart entities, not raw dumps
+- LookML views mirror analytics entities, not raw dumps
 
 ### Terraform
 

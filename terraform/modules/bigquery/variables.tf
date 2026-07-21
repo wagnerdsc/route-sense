@@ -20,5 +20,5 @@ variable "labels" {
 }
 
 # resource "google_bigquery_dataset" "raw" { ... }
-# resource "google_bigquery_dataset" "curated" { ... }
-# resource "google_bigquery_dataset" "mart" { ... }
+# resource "google_bigquery_dataset" "trusted" { ... }
+# resource "google_bigquery_dataset" "analytics" { ... }

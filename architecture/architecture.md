@@ -17,7 +17,7 @@ implemented in later phases.
          │ batch / (future) stream
          ▼
 ┌──────────────────┐
-│     BigQuery     │  Raw → curated → mart
+│     BigQuery     │  Raw → trusted → analytics
 └────────┬─────────┘
          │
     ┌────┴────┐
@@ -81,15 +81,17 @@ Medallion-style datasets:
 | Dataset | Purpose |
 |---------|---------|
 | `routesense_raw` | Append-only landing of generated / streamed events |
-| `routesense_curated` | Cleaned, typed, conformed entities |
-| `routesense_mart` | Business-facing aggregates for BI and APIs |
+| `routesense_trusted` | Cleaned, typed, conformed entities |
+| `routesense_analytics` | Business-facing aggregates for BI and APIs |
+
+Naming rationale: [ADR 0001](decisions/0001-medallion-layer-naming.md).
 
 DDL, views, and procedures live under `bigquery/ddl`, `bigquery/views`,
 and `bigquery/procedures`. See `bigquery/datasets.md`.
 
 ### 3. Semantic / BI (`lookml/`)
 
-Looker consumes mart tables via LookML:
+Looker consumes analytics tables via LookML:
 
 - **Models** — explores and join graphs
 - **Views** — dimensions & measures
@@ -139,7 +141,7 @@ Vehicles / POS simulators
          ↓
      Dataflow          (windowing, enrichment, DLQ)
          ↓
-     BigQuery          (raw streaming inserts → curated jobs)
+     BigQuery          (raw streaming inserts → trusted jobs)
 ```
 
 | Component | Role |
@@ -180,7 +182,7 @@ Terraform layouts: `terraform/environments/{dev,staging,prod}`.
 
 - Structured logs from FastAPI & generator
 - Cloud Monitoring dashboards for API latency & pipeline freshness
-- Data quality checks (row counts, null rates) before mart refresh
+- Data quality checks (row counts, null rates) before analytics refresh
 
 ---
 
@@ -190,3 +192,4 @@ Terraform layouts: `terraform/environments/{dev,staging,prod}`.
 - [Roadmap](../docs/roadmap.md)
 - [Tech stack](../docs/tech-stack.md)
 - [BigQuery datasets](../bigquery/datasets.md)
+- [ADR index](decisions/README.md)

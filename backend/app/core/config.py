@@ -20,7 +20,7 @@ class Settings(BaseSettings):
     api_log_level: str = "info"
 
     gcp_project_id: str | None = None
-    bq_dataset_mart: str = "routesense_mart"
+    bq_dataset_analytics: str = "routesense_analytics"
 
 
 @lru_cache
