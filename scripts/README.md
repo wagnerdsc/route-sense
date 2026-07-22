@@ -8,5 +8,5 @@
 | Script (planned) | Role |
 |------------------|------|
 | `bootstrap_dev.sh` | Create venv / npm install / copy `.env` |
-| `apply_bq_ddl.sh` | Apply SQL under `bigquery/ddl` |
-| `run_generator.sh` | Invoke the data generator with defaults |
+| `run_generator.sh` | Sample generate + validate + summary |
+| `apply_bq_ddl.sh` | Apply SQL under `bigquery/ddl` (future) |

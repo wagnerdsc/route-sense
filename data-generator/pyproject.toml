@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "routesense-generator"
+version = "0.1.0"
+description = "Deterministic synthetic data generator for RouteSense"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+  "tzdata>=2024.1; platform_system=='Windows'",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8.0",
+]
+
+[project.scripts]
+routesense-generator = "routesense_generator.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["../tests/data-generator"]
+pythonpath = ["src"]

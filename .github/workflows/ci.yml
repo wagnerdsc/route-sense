@@ -1,8 +1,7 @@
-# RouteSense — Foundation CI
+# RouteSense — CI
 #
-# Lightweight checks for the repository scaffold.
+# Scaffold checks + offline data-generator tests.
 # Does not require GCP credentials.
-# Does not run linters/tests that are not configured yet (ruff, mypy, pytest, ESLint).
 
 name: CI
 
@@ -61,6 +60,30 @@ jobs:
       - name: Typecheck
         run: npx tsc --noEmit
 
+  validate-data-generator:
+    name: Validate data generator
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install generator (editable + dev)
+        run: pip install -e "./data-generator[dev]"
+
+      - name: Run data quality tests
+        run: pytest tests/data-generator -q
+
+      - name: Sample generate and validate
+        run: |
+          python -m routesense_generator sample --output data-generator/output/ci-sample
+          python -m routesense_generator validate --output data-generator/output/ci-sample
+          python -m routesense_generator summary --output data-generator/output/ci-sample
+
   validate-foundation-layout:
     name: Validate foundation layout
     runs-on: ubuntu-latest
@@ -81,17 +104,24 @@ jobs:
             docs/tech-stack.md
             docs/coding-standards.md
             docs/github-flow.md
+            docs/domain/domain-model.md
+            docs/domain/data-dictionary.md
             backend/app/main.py
             frontend/src/app/page.tsx
-            data-generator/main.py
+            data-generator/src/routesense_generator/__main__.py
             data-generator/output/.gitkeep
             data-generator/output/README.md
             bigquery/datasets.md
+            bigquery/ddl/raw/01_tables.sql
+            bigquery/ddl/trusted/01_build.sql
+            bigquery/ddl/analytics/01_facts.sql
+            bigquery/docs/tables/README.md
             lookml/README.md
             terraform/README.md
             docker-compose.yml
             .github/pull_request_template.md
             .env.example
+            tests/data-generator/test_determinism.py
           )
           for path in "${required[@]}"; do
             if [[ ! -e "$path" ]]; then

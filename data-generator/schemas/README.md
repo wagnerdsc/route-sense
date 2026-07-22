@@ -1,5 +1,5 @@
-# Schemas
+# Generator schemas
 #
-# Purpose: Shared contracts (JSON Schema / dataclasses) for generator output.
-# Empty in Phase 0.
+# Purpose: Optional JSON Schema / contract docs mirroring domain fields.
+# Runtime validation uses Python checks in validate_output and tests.
 #
