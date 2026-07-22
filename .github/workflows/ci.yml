@@ -73,7 +73,7 @@ jobs:
           python-version: "3.12"
 
       - name: Install generator (editable + dev)
-        run: pip install -e "data-generator.[dev]"
+        run: pip install -e "./data-generator[dev]"
 
       - name: Run data quality tests
         run: pytest tests/data-generator -q
